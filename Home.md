@@ -12,7 +12,7 @@ This will get the basics running on your box, as well as provide sudo (stupid De
 Once you have the initial box setup, do the following:
 
     git clone https://github.com/rianquinn/openxt-scripts.git
-    openxt-scripts
+    cd openxt-scripts
     sudo ./debian-is-stupid.sh
 
 The following commands will get you some helpful scripts for setting up OpenXT, and it will make some mods to the box so that it is less stupid. 

@@ -59,6 +59,16 @@ The OpenXT files that are in your build contain placeholders for some informatio
     sudo sed -i 's/@TFTP_PATH@/openxt/g' /srv/tftp/openxt/pxelinux.cfg
     sudo sed -i 's/dhcp/<your ip address>/g' /srv/tftp/openxt/pxelinux.cfg
 
+You also need to provide the answer files with the web server location (this will be configured in following steps). 
+
+    sudo sed -i 's/@NETBOOT_URL@/http:\/\/<your ip address>\/openxt\//g' /srv/tftp/openxt/network.ans
+    sudo sed -i 's/@NETBOOT_URL@/http:\/\/<your ip address>\/openxt\//g' /srv/tftp/openxt/network_download_win.ans
+    sudo sed -i 's/@NETBOOT_URL@/http:\/\/<your ip address>\/openxt\//g' /srv/tftp/openxt/network_manual.ans
+    sudo sed -i 's/@NETBOOT_URL@/http:\/\/<your ip address>\/openxt\//g' /srv/tftp/openxt/network_manual_download_win.ans
+    sudo sed -i 's/@NETBOOT_URL@/http:\/\/<your ip address>\/openxt\//g' /srv/tftp/openxt/network_upgrade.ans
+
 That should setup your TFTP server. The next step is to provide the web server with the files that the PXE bootloader will attempt to download during the install process. To do that, you need to do the following:
 
     sudo cp -Rf <openxt build>/build-output/openxt-dev--master/repository/packages.main /var/www/openxt/
+
+That should be it. With all of this setup, you should be able to install OpenXT from a PXE menu. 

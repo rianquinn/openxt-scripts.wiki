@@ -52,4 +52,13 @@ Next, we need to create the OpenXT folder for your PXE server, so that we can pr
 
 And then copy the netboot components from OpenXT into that folder
 
-    sudo cp <openxt build>/
+    sudo cp -Rf <openxt build>/build-output/openxt-dev--master/netboot/* openxt/
+
+The OpenXT files that are in your build contain placeholders for some information that is specific to your dev environment. One of those is the location of your TFTP files in the PXE config. The following will fill these in based on the information provided in this document. 
+
+    sudo sed -i 's/@TFTP_PATH@/openxt/g' /srv/tftp/openxt/pxelinux.cfg
+    sudo sed -i 's/dhcp/<your ip address>/g' /srv/tftp/openxt/pxelinux.cfg
+
+That should setup your TFTP server. The next step is to provide the web server with the files that the PXE bootloader will attempt to download during the install process. To do that, you need to do the following:
+
+    sudo cp -Rf <openxt build>/build-output/openxt-dev--master/repository/packages.main /var/www/openxt/

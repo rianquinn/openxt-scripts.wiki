@@ -69,10 +69,10 @@ You also need to provide the answer files with the web server location (this wil
 
 That should setup your TFTP server. The next step is to provide the web server with the files that the PXE bootloader will attempt to download during the install process. To do that, you need to do the following:
 
-    sudo cp -Rf <openxt build>/build-output/openxt-dev--master/repository/packages.main /var/www/openxt/
+    sudo cp -Rf /<openxt build>/build-output/openxt-dev--master/repository/packages.main /var/www/openxt/
 
-or (if you do not want to constantly have to update your repo on a new build)
+or, if you can use the following which will just pull the latest from your build. Note that when you create the link, it has to be an absolute path:
 
-    sudo ln -s <openxt build>/build-output/openxt-dev--master/repository/packages.main /var/www/openxt/packages.main
+    sudo ln -s /<openxt build>/build-output/openxt-dev--master/repository/packages.main /var/www/openxt/packages.main
 
 That should be it. With all of this setup, you should be able to install OpenXT from a PXE menu. 

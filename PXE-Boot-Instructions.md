@@ -71,4 +71,8 @@ That should setup your TFTP server. The next step is to provide the web server w
 
     sudo cp -Rf <openxt build>/build-output/openxt-dev--master/repository/packages.main /var/www/openxt/
 
+or (if you do not want to constantly have to update your repo on a new build)
+
+    sudo ln -s <openxt build>/build-output/openxt-dev--master/repository/packages.main /var/www/openxt/packages.main
+
 That should be it. With all of this setup, you should be able to install OpenXT from a PXE menu. 

@@ -79,7 +79,7 @@ That should be it. With all of this setup, you should be able to install OpenXT 
 
 # Troubleshooting
 
-At one point I ended up out of now where getting:
+At one point I got the following:
 
     pxenv_restart_tftp[0001] 
 

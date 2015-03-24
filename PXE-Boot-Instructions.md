@@ -1,3 +1,5 @@
+Note that these instructions assume that your using Chris's build tree structure. The scripts located in this repo will setup that structure for you. 
+
 To get OpenXT to install using PXE Boot, these instructions assume that you already have a PXE Boot server that will point to your development box. On your development box, there are a number of things you must do to get things up and running. Hopefully, this list provides all of them. First you need to install a TFTP server and a web server. Assuming that you are using Debian Wheezy 32bit, do the following (see my other instructions for getting the Debian environment up and running):
 
     sudo apt-get install apache2 tftpd-hpa syslinux
@@ -7,19 +9,32 @@ The package "syslinux" will provide a bunch of binaries that will be used as the
     /srv/tftp
     /var/www
 
-In each of these folders, you should create an openxt folder as follows:
+We will only use the www folder. In this folder, run the following:
 
-    sudo mkdir /srv/tftp/openxt
-    sudo mkdir /var/www/openxt
+sudo ln -s /<openxt build>/build-output/openxt-dev--master/repository/packages.main /var/www/openxt/packages.main
 
-The TFTP server is used to support PXE, while the web server is used to provide access to packages that the PXE bootloader needs to download. The first thing we will setup is the TFTP server contents. Copy the following files into your tftp folder, as well as create the PCE config directory:
+This will provide the web server with the packages that are needed from your build. Basically the way this works is the PXE boot environment just launches an application that will use your web server to actually grab the files that are needed and run them. This link makes sure that your build directory is always linked to your "latest and greatest". 
 
-    sudo cp /usr/lib/syslinux/pxelinux.0 /srv/tftp/
-    sudo cp /usr/lib/syslinux/menu.c32 /srv/tftp/
-    sudo cp /usr/lib/syslinux/memdisk /srv/tftp/
-    sudo cp /usr/lib/syslinux/mboot.c32 /srv/tftp/
-    sudo cp /usr/lib/syslinux/chain.c32 /srv/tftp/
-    sudo mkdir /srv/tftp/pxelinux.cfg
+Next we need to setup the TFTP server. TFTP uses a chroot, so all paths need to be relative. For this reason, we will place the syslinux executables into your openxt folder (that is created by the build tree scripts), and then point the TFTP server to that folder. This way, the PXE target for the actually installer is in a relative path to your TFTP folder. 
+
+    sudo vim /etc/default/tftpd-hpa
+
+Replace it with the following (fill in your user name):
+
+    TFTP_USERNAME="tftp"
+    TFTP_DIRECTORY="/home/<username goes here>/openxt/"
+    TFTP_ADDRESS="0.0.0.0:69"
+    TFTP_OPTIONS="--secure"
+    RUN_DAEMON="yes"
+
+And then run the following to setup your PXE boot environment using the syslinux executables (fill in your username). 
+
+    sudo cp /usr/lib/syslinux/pxelinux.0 /home/<username goes here>/openxt/
+    sudo cp /usr/lib/syslinux/menu.c32 /home/<username goes here>/openxt/
+    sudo cp /usr/lib/syslinux/memdisk /home/<username goes here>/openxt/
+    sudo cp /usr/lib/syslinux/mboot.c32 /home/<username goes here>/openxt/
+    sudo cp /usr/lib/syslinux/chain.c32 /home/<username goes here>/openxt/
+    sudo mkdir /home/<username goes here>/openxt/pxelinux.cfg
 
 Next, we need to add the default menu for the PXE server. You can do this by editing the following file
 
@@ -73,7 +88,7 @@ That should setup your TFTP server. The next step is to provide the web server w
 
 or, if you can use the following which will just pull the latest from your build. Note that when you create the link, it has to be an absolute path:
 
-    sudo ln -s /<openxt build>/build-output/openxt-dev--master/repository/packages.main /var/www/openxt/packages.main
+    
 
 That should be it. With all of this setup, you should be able to install OpenXT from a PXE menu.
 

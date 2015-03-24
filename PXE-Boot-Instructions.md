@@ -75,4 +75,38 @@ or, if you can use the following which will just pull the latest from your build
 
     sudo ln -s /<openxt build>/build-output/openxt-dev--master/repository/packages.main /var/www/openxt/packages.main
 
-That should be it. With all of this setup, you should be able to install OpenXT from a PXE menu. 
+That should be it. With all of this setup, you should be able to install OpenXT from a PXE menu.
+
+# Troubleshooting
+
+At one point I ended up out of now where getting:
+
+    pxenv_restart_tftp[0001] 
+
+This basically means that PXE was unable to download the target. I then tried to tftp manually the pxelinux.0 file, and it failed with a timeout. I then checked to see if the daemon was running:
+
+    ps aux | grep tftpd
+
+Which came back with nothing. simply doing:
+
+    sudo /etc/init.d/tftpd-hda restart 
+
+Did not work. First I would try this (although it should not matter):
+
+    sudo /etc/init.d/tftpd-hda start
+    sudo /etc/init.d/tftpd-hda stop
+
+If that doesn't fix the issue, open the following file:
+
+    sudo vim /etc/default/tftpd-hpa
+
+And add the following:
+
+    RUN_DAEMON="yes"
+
+Then do:
+
+    sudo /etc/init.d/tftpd-hda start
+    sudo /etc/init.d/tftpd-hda stop
+
+And you should see things working.  

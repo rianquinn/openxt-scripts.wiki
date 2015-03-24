@@ -36,9 +36,9 @@ And then run the following to setup your PXE boot environment using the syslinux
     sudo cp /usr/lib/syslinux/chain.c32 /home/<username goes here>/openxt/
     sudo mkdir /home/<username goes here>/openxt/pxelinux.cfg
 
-Next, we need to add the default menu for the PXE server. You can do this by editing the following file
+Next, we need to add the default menu for the PXE server. You can do this by editing the following file (replace your username):
 
-    sudo vim /srv/tftp/pxelinux.cfg/default
+    sudo vim /home/<username goes here>/openxt/pxelinux.cfg/default
 
 with the following contents:
 

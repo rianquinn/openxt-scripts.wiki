@@ -16,7 +16,7 @@ We will only use the www folder. In this folder, we need to setup a place for th
 
     sudo ln -s /home/<username>/openxt/builds/<tree name>/build-output/openxt-dev--master/repository/ /var/www/<tree name>
 
-And the <tree name> is the name of the tree that you setup when you used the build scripts. This will provide the web server with the packages that are needed from your build. Basically the way this works is the PXE boot environment just launches an application that will use your web server to actually grab the files that are needed and run them. This link makes sure that your build directory is always linked to your "latest and greatest". 
+And the "tree name" is the name of the tree that you setup when you used the build scripts. This will provide the web server with the packages that are needed from your build. Basically the way this works is the PXE boot environment just launches an application that will use your web server to actually grab the files that are needed and run them. This link makes sure that your build directory is always linked to your "latest and greatest". 
 
 Next we need to setup the TFTP server. TFTP uses a chroot, so all paths need to be relative. For this reason, we will place the syslinux executables into your openxt folder (that is created by the build tree scripts), and then point the TFTP server to that folder. This way, the PXE target for the actually installer is in a relative path to your TFTP folder. 
 
@@ -64,7 +64,7 @@ with the following contents:
         MENU INCLUDE ./builds/<tree name>/build-output/openxt-dev--master/netboot/
     MENU END
 
-You need to replace <TREE NAME GOES HERE>. Note that the build tree scripts require a tree name as well. For example, if you created a build tree called qemu14, it would make sense to replace the name above with something like QEMU14. Note that if you have more than one tree, you can add more than one of these blocks, which will then let you PXE boot the selected tree that you want. 
+You need to replace "TREE NAME GOES HERE". Note that the build tree scripts require a tree name as well. For example, if you created a build tree called qemu14, it would make sense to replace the name above with something like QEMU14. Note that if you have more than one tree, you can add more than one of these blocks, which will then let you PXE boot the selected tree that you want. 
 
 The OpenXT files that are in your build contain placeholders for some information that is specific to your dev environment. The final step is to run the "step4" script that is provided:
 
